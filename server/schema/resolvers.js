@@ -12,10 +12,6 @@ let Device 			= require("../applogic/modules/devices/model.device");
 let Post 			= require("../applogic/modules/posts/model.post");
 let User 			= require("../models/user");
 
-let io 				= require("../core/socket");
-
-let namespace = "/posts";
-
 function applyLimitOffsetSort(query, args) {
 	if (args.limit)
 		query.limit(args.limit);
@@ -33,7 +29,7 @@ function hasRole(context, role) {
 	return context.user.roles.indexOf(role) != -1;
 }
 
-module.exports = {
+module.exports = _.merge({
 
 	Timestamp: {
 		__parseValue(value) {
@@ -90,7 +86,7 @@ module.exports = {
 
 			if (id)
 				return User.findById(id).exec();
-		},
+		}/*,
 
 		posts(root, args, context) {
 			if (!hasRole(context, C.ROLE_USER))  
@@ -110,7 +106,7 @@ module.exports = {
 
 			if (id)
 				return Post.findById(id).exec();
-		}
+		}*/
 
 	},
 
@@ -122,7 +118,7 @@ module.exports = {
 			return applyLimitOffsetSort(Post.find({ author: author.id }), args).exec();
 		}
 	},
-
+/*
 	Post: {
 		author(post, args, context) {
 			if (!hasRole(context, C.ROLE_USER))
@@ -152,9 +148,10 @@ module.exports = {
 			return applyLimitOffsetSort(User.find({ _id: { $in: post.upVoters.concat(post.downVoters) } }), args).exec();
 		}
 
-	},
+	},*/
 
 	Mutation: {
+		/*
 		upVote(root, args, context) {
 			let user = context.user;
 			let postID = args.postID;
@@ -246,6 +243,6 @@ module.exports = {
 
 			});
 
-		}
+		}*/
 	}
-};
+}, require("../applogic/modules/posts/schema").resolvers);

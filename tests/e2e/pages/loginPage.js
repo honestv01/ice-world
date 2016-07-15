@@ -25,7 +25,11 @@ module.exports = {
 		title: "form header",
 		usernameField: "form #username",
 		passwordField: "form #password",
-		submitButton: "form [type=submit]"
+		submitButton: "form [type=submit]",
+
+		flashError: ".flash .alert-danger div",
+		flashInfo: ".flash .alert-success div"
+		
 	}
 
 }

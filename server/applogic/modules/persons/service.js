@@ -62,12 +62,8 @@ module.exports = {
 			type Person {
 				code: String!
 				fullName: String
-				email: String
 				username: String
-				provider: String
 				roles: [String]
-				verified: Boolean
-				locale: String
 				avatar: String
 				lastLogin: Timestamp
 
@@ -111,13 +107,10 @@ query getPerson {
 fragment personFields on Person {
   code
   fullName
-  email
   username
   roles
-  verified
   avatar
   lastLogin
-  locale
   
   posts(sort: "-createdAt") {
     code
